@@ -1,0 +1,19 @@
+{
+  "name": "hmziq-diff",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run scripts/local-dev.ts",
+    "dev:worker": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "freeze": "bun run scripts/freeze.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250408.0",
+    "@types/bun": "latest",
+    "typescript": "^5.8.0"
+  }
+}
