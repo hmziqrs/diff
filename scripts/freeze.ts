@@ -657,16 +657,17 @@ async function uploadToR2(
   const contentType = guessContentType(r2Key);
   const proc = Bun.spawn(
     [
-      "wrangler",
+      "cf",
       "r2",
-      "object",
+      "objects",
       "put",
-      `${bucket}/${r2Key}`,
+      r2Key,
+      "--bucket-name",
+      bucket,
       "--file",
       localFile,
       "--content-type",
       contentType,
-      "--remote",
     ],
     {
       stdout: "pipe",
@@ -676,7 +677,7 @@ async function uploadToR2(
   const code = await proc.exited;
   if (code !== 0) {
     const errText = await new Response(proc.stderr).text();
-    throw new Error(`wrangler r2 put failed for ${r2Key}: ${errText.trim()}`);
+    throw new Error(`cf r2 objects put failed for ${r2Key}: ${errText.trim()}`);
   }
 }
 

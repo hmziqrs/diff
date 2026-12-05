@@ -11,7 +11,7 @@ Frozen, one-time **Before & After** showcase for the hmziq brand rewrite.
 
 ```bash
 # 1. Create the R2 bucket once
-wrangler r2 bucket create hmziq-diff
+cf r2 buckets create --name hmziq-diff
 
 # 2. Deploy the Worker (auto-creates DNS + SSL for diff.hmziq.rs)
 bun run deploy
